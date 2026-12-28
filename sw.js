@@ -1,4 +1,4 @@
-const CACHE_NAME = 'odg-anziani-v1';
+const CACHE_NAME = 'odg-anziani-v2';
 const urlsToCache = [
   '/ODG/',
   '/ODG/index.html',
