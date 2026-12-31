@@ -80,9 +80,14 @@ function scegli(titolo, voci) {
 }
 async function gruppo() {
   const g = leggi('odgGruppi'), nomi = Object.keys(g);
-  const i = await scegli('Per quale gruppo?', [...nomi, '➕ Nuovo gruppo']);
+  const i = await scegli('Per quale gruppo?', [...nomi, '➕ Nuovo gruppo', ...(nomi.length ? ['🗑 Elimina un gruppo'] : [])]);
   if (i < 0) return;
   if (i < nomi.length) return [nomi[i], g[nomi[i]]];
+  if (i > nomi.length) {
+    const j = await scegli('Quale gruppo eliminare?', nomi);
+    if (j >= 0 && confirm('Eliminare il gruppo «' + nomi[j] + '»?')) { delete g[nomi[j]]; scrivi('odgGruppi', g); }
+    return gruppo();
+  }
   const nome = prompt('Nome del gruppo')?.trim(); if (!nome) return;
   const codice = prompt('Codice del gruppo (almeno 12 caratteri)')?.trim();
   if (!codice || codice.length < 12) return alert('Codice troppo corto.');
