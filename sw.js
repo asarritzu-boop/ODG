@@ -1,4 +1,4 @@
-const CACHE_NAME = 'odg-anziani-v4';
+const CACHE_NAME = 'odg-anziani-v5';
 const FILE = ['/ODG/', '/ODG/index.html', '/ODG/cloud.js', '/ODG/manifest.json', '/ODG/icona-192.png', '/ODG/icona-512.png'];
 const LIBRERIE = [
   'https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js',
