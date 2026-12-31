@@ -6,8 +6,8 @@
   "scope": "/ODG/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#1565C0",
-  "theme_color": "#1565C0",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "icona-192.png",
