@@ -89,8 +89,8 @@ async function gruppo() {
     return gruppo();
   }
   const nome = prompt('Nome del gruppo')?.trim(); if (!nome) return;
-  const codice = prompt('Codice del gruppo (almeno 12 caratteri)')?.trim();
-  if (!codice || codice.length < 12) return alert('Codice troppo corto.');
+    const codice = prompt('Codice del gruppo')?.trim();
+  if (!codice) return;
   g[nome] = codice; scrivi('odgGruppi', g);
   return [nome, codice];
 }
@@ -171,6 +171,11 @@ async function apriLink(id) {
 const errore = e => alert(e.message);
 window.addEventListener('load', () => setTimeout(() => {
   const menu = document.getElementById('fab-items');
+    menu.addEventListener('click', e => {
+    if (!e.target.closest('button')) return;
+    menu.style.display = 'none';
+    document.getElementById('fab-toggle').innerHTML = '☰';
+  });
   [['☁️ Salva in Cloud', salva], ['📂 I miei OdG', miei]].forEach(([testo, fn]) => {
     const b = menu.querySelector('button').cloneNode(false);
     b.removeAttribute('onclick'); b.removeAttribute('id'); b.classList.remove('btn-save');
